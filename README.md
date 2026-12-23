@@ -12,7 +12,9 @@ Kernel sizes:
     - MORPH_OPEN 3x3 ellipse kernel, small so that only little specs are handled, and the main cloak doesn’t get affected. Elliptical such that in case of cloth (in my case green) it handles curves smoothly instead of showing blocky edges in rectangular ones
     - cv.dilate 5x5 ellipse kernel, can't be too small or else it won’t dilate enough to cover the edge and can’t be too big or the mask seeps in surrounding pixels for no reason. 
     - 15x15 kernel for blurring of binary mask, such that edges are not hard but soften out in a proper gradient; if it was a smaller kernel then the softness wouldn’t have been there; a bigger one would’ve created a gradient way beyond the cloak
+    
 HSV values: as for the HSV values of green and red, I made a trial file where I opened an image (with the cloak in my hand ) and put a setMouseCallback function on mouse click such that whatever pixel it clicks, it prints its HSV values in the terminal; this is how I found what value to start from.
+
 Area: the 500 area threshold for choosing the right contour was enough for the small spectacle box to get detected but way too big enough so that little skin shades/lips are not counted
 
 2)	Noise cleanup:
